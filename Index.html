@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقدمة في البحث التمريضي - Introduction to Nursing Research</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Roboto', sans-serif;
+            
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --primary-light: #818CF8;
+            
+            --secondary: #10B981;
+            --secondary-dark: #059669;
+            --secondary-light: #34D399;
+            
+            --accent: #F59E0B;
+            --accent-dark: #D97706;
+            
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            
+            --bg: #FFFFFF;
+            --bg-secondary: #F9FAFB;
+            --bg-card: #FFFFFF;
+            
+            --text: #111827;
+            --text-light: #6B7280;
+            
+            --border: #E5E7EB;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        body.dark-mode {
+            --bg: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-card: #1E293B;
+            --text: #F1F5F9;
+            --text-light: #CBD5E1;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-ar);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .english-text {
+            font-family: var(--font-en);
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: welcomeSlideUp 0.8s ease-out;
+        }
+
+        @keyframes welcomeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .lecture-en-big {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: var(--font-en);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .lecture-ar-big {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: var(--font-ar);
+            color: #FFD700;
+            text-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .developer-credit {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: var(--font-en);
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 2rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9)); }
+        }
+
+        .loading-bar {
+            width: 400px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B6B, #FFD700);
+            background-size: 200% 100%;
+            animation: loadProgress 4s ease-in-out forwards, shimmer 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        header.hidden { 
+            transform: translateY(-100%); 
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .developer-name {
+            font-family: var(--font-en);
+            font-size: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 25%, #45B7D1 50%, #F7DC6F 75%, #BB8FCE 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .main-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            padding: 2rem 1rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page.active-page {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page h2 {
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .page h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--secondary-dark);
+        }
+
+        .page h4 {
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem;
+            color: var(--accent-dark);
+        }
+
+        /* Content Sections */
+        .concept-slide, .numbered-section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concept-slide:hover, .numbered-section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .numbered-item {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-right: 3rem;
+        }
+
+        .numbered-item::before {
+            content: attr(data-number);
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Dual Text Row */
+        .dual-text-row {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .english-side, .arabic-side {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .english-side {
+            background: rgba(99, 102, 241, 0.1);
+            border-right: 3px solid var(--primary);
+            font-family: var(--font-en);
+        }
+
+        .arabic-side {
+            background: rgba(16, 185, 129, 0.1);
+            border-right: 3px solid var(--secondary);
+        }
+
+        /* Flashcards */
+        .flashcard-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .flashcard {
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .flashcard-front {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: var(--gradient-secondary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            border: none;
+            padding: 0;
+            color: white;
+        }
+
+        .flashcard h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .flashcard-controls button {
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flashcard-controls button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .flashcard-counter {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* Question Bank */
+        .question-card {
+            margin-bottom: 2rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .option {
+            padding: 1rem 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            transform: translateX(5px);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--secondary);
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #EF4444;
+        }
+
+        .explanation {
+            background: rgba(245, 158, 11, 0.1);
+            border-right: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        /* Exam Tricks */
+        .trick-card {
+            margin-bottom: 2rem;
+        }
+
+        .trick-explanation {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .keywords-master-box {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .keyword-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .keyword-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .keyword-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Comparisons */
+        .comparison-container {
+            margin-bottom: 2rem;
+        }
+
+        .comparison-table {
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .comparison-header {
+            display: flex;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem;
+        }
+
+        .comparison-title-en, .comparison-title-ar {
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .comparison-vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .comparison-row, .comparison-row-ar {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-cell-left, .comparison-cell-right, .comparison-cell-left-ar, .comparison-cell-right-ar {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .comparison-cell-left, .comparison-cell-left-ar {
+            border-left: 3px solid var(--primary);
+        }
+
+        .comparison-cell-right, .comparison-cell-right-ar {
+            border-left: 3px solid var(--secondary);
+        }
+
+        /* Audio Dictionary */
+        .glossary-item {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .glossary-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .speak-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .speak-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Important Numbers */
+        .number-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .number-highlight {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 1rem 0;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1E40AF, #2563EB, #10B981);
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-top: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .contact-number {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #FFD700;
+        }
+
+        .footer-dedication {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dedication-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .footer-dedication h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+        }
+
+        .footer-dedication p {
+            font-size: 1.2rem;
+            line-height: 2;
+            font-weight: 600;
+        }
+
+        .footer-dedication strong {
+            color: #FFD700;
+            font-size: 1.1rem;
+        }
+
+        .footer-developer {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-nav {
+                justify-content: center;
+            }
+
+            .main-nav a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .dual-text-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .lecture-en-big {
+                font-size: 2.5rem;
+            }
+
+            .lecture-ar-big {
+                font-size: 2rem;
+            }
+
+            .loading-bar {
+                width: 300px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-item {
+                width: 100%;
+            }
+
+            .footer-dedication {
+                padding: 2rem 1rem;
+            }
+
+            .footer-dedication p {
+                font-size: 1rem;
+            }
+
+            .number-highlight {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-icon">🩺</div>
+            <div class="lecture-title-main">
+                <p class="lecture-en-big">Introduction to Nursing Research</p>
+                <p class="lecture-ar-big">مقدمة في البحث التمريضي</p>
+            </div>
+            <p class="developer-credit">by Mohamed Salah</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="site-title">📚 منصة التمريض البحثي</div>
+                <div class="developer-name">by Mohamed Salah</div>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" onclick="navigateToPage('page1', this)" class="active">📖 الشرح</a>
+                <a href="#" onclick="navigateToPage('page2', this)">🎴 فلاش كاردز</a>
+                <a href="#" onclick="navigateToPage('page3', this)">❓ بنك الأسئلة</a>
+                <a href="#" onclick="navigateToPage('page4', this)">💡 التريكات</a>
+                <a href="#" onclick="navigateToPage('page5', this)">📝 المراجعة</a>
+                <a href="#" onclick="navigateToPage('page6', this)">🔄 المقارنات</a>
+                <a href="#" onclick="navigateToPage('page7', this)">🔊 القاموس</a>
+                <a href="#" onclick="navigateToPage('page8', this)">🔢 الأرقام</a>
+            </nav>
+            
+            <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page 1: Detailed Explanation -->
+        <div id="page1" class="page active-page">
+            <h1>📖 Detailed Explanation - الشرح المفصل</h1>
+            
+            <div class="concept-slide numbered-section">
+                <h2>Introduction of nursing Research (مقدمة في البحث التمريضي)</h2>
+                
+                <div class="numbered-item" data-number="1">
+                    <h3>Field of Nursing Research (مجال البحث التمريضي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">Nursing research is a systematic process of inquiry that uses disciplined methods to answer questions or solve problems related to nursing practice.</p>
+                            <p class="english-text">It is a scientific approach to developing and testing knowledge about health and nursing care.</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>البحث التمريضي هو عملية منهجية للاستقصاء تستخدم طرقًا منضبطة للإجابة على الأسئلة أو حل المشكلات المتعلقة بممارسة التمريض.</p>
+                            <p>إنه نهج علمي لتطوير واختبار المعرفة حول الصحة والرعاية التمريضية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <h3>Definitions of Research (تعريفات البحث)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Research:</strong> Research is a systematic process of gathering information in order to gain, expand or validate knowledge about health and responses to health problems.</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>البحث:</strong> البحث هو عملية منهجية لجمع المعلومات بهدف اكتساب المعرفة أو توسيعها أو التحقق من صحتها حول الصحة والاستجابات لمشاكل الصحة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <h3>Definitions of Nursing Research (تعريفات البحث التمريضي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Nursing research:</strong> is defined as the application of scientific process to the phenomena of concern to nursing.</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>البحث التمريضي:</strong> يُعرّف بأنه تطبيق العملية العلمية على الظواهر التي تهم التمريض.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="4">
+                    <h3>Sources of Nursing Knowledge (مصادر المعرفة التمريضية)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">1. Tradition and authority (التقاليد والسلطة)</p>
+                            <p class="english-text">2. Experience (الخبرة)</p>
+                            <p class="english-text">3. Trial and error (المحاولة والخطأ)</p>
+                            <p class="english-text">4. Logical reasoning (الاستدلال المنطقي)</p>
+                            <p class="english-text">5. Scientific research (البحث العلمي)</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>1. التقاليد والسلطة: المعرفة المكتسبة من الممارسات التقليدية أو آراء الخبراء.</p>
+                            <p>2. الخبرة: المعرفة المكتسبة من خلال الممارسة العملية.</p>
+                            <p>3. المحاولة والخطأ: التعلم من خلال التجربة.</p>
+                            <p>4. الاستدلال المنطقي: استخدام التفكير المنطقي للوصول إلى الاستنتاجات.</p>
+                            <p>5. البحث العلمي: المعرفة المكتسبة من خلال البحث المنهجي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="5">
+                    <h3>Scientific Research (البحث العلمي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">Scientific research is characterized by several features:</p>
+                            <p class="english-text">- The researcher uses systematic, orderly, and objective methods of seeking information.</p>
+                            <p class="english-text">- This information is gained in the form of data or facts that are obtained in an unbiased manner from some aspect of the real world.</p>
+                            <p class="english-text">- The researcher tries to exercise as much as control as possible over the research situation, to minimize biased results.</p>
+                            <p class="english-text">- Scientific research is concerned with the ability to generalized results.</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>يتسم البحث العلمي بعدة خصائص:</p>
+                            <p>- يستخدم الباحث طرقًا منهجية ومنظمة وموضوعية لطلب المعلومات.</p>
+                            <p>- يتم الحصول على هذه المعلومات في شكل بيانات أو حقائق يتم الحصول عليها بطريقة غير متحيزة من بعض جوانب العالم الحقيقي.</p>
+                            <p>- يحاول الباحث ممارسة أكبر قدر ممكن من السيطرة على موقف البحث، لتقليل النتائج المتحيزة.</p>
+                            <p>- يهتم البحث العلمي بقدرة تعميم النتائج.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="6">
+                    <h3>Importance of Nursing Research (أهمية البحث التمريضي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">- To build a body of nursing knowledge.</p>
+                            <p class="english-text">- To validate improvements in nursing practice.</p>
+                            <p class="english-text">- To make healthcare efficient and cost effective.</p>
+                            <p class="english-text">- It can provide answer to problems concerning health maintenance, health delivery and health care.</p>
+                            <p class="english-text">- It can help in determining areas related to education, patient or client teaching.</p>
+                            <p class="english-text">- Act as a base to our judgments on experience, tradition or professional opinions</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>- لبناء جسم من المعرفة التمريضية.</p>
+                            <p>- للتحقق من صحة التحسينات في الممارسة التمريضية.</p>
+                            <p>- لجعل الرعاية الصحية فعالة ومن حيث التكلفة.</p>
+                            <p>- يمكن أن يقدم إجابات للمشكلات المتعلقة بالحفاظ على الصحة وتقديم الرعاية الصحية.</p>
+                            <p>- يمكن أن يساعد في تحديد المجالات المتعلقة بالتعليم، وتعليم المرضى أو العملاء.</p>
+                            <p>- يعمل كأساس لأحكامنا على الخبرة أو التقاليد أو الآراء المهنية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="7">
+                    <h3>Characteristics of Nursing Research (خصائص البحث التمريضي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">- Always directed towards the solution of a problem.</p>
+                            <p class="english-text">- Always based on empirical and observational evidence.</p>
+                            <p class="english-text">- Research involves precise observation and accurate description.</p>
+                            <p class="english-text">- Research is marked by patience, courage and unhurried activities.</p>
+                            <p class="english-text">- Research requires that the researcher has full experience of the problem being studied.</p>
+                            <p class="english-text">- Research is replicable.</p>
+                            <p class="english-text">- Research uses systematic method of problem-solving.</p>
+                            <p class="english-text">- In research the factors which are not under study are controlled</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>- موجه دائمًا نحو حل مشكلة.</p>
+                            <p>- يعتمد دائمًا على الأدلة التجريبية والملاحظية.</p>
+                            <p>- يتضمن البحث ملاحظة دقيقة ووصفًا دقيقًا.</p>
+                            <p>- يتميز البحث بالصبر والشجاعة والأنشطة غير المستعجلة.</p>
+                            <p>- يتطلب البحث أن يمتلك الباحث خبرة كاملة بالمشكلة قيد الدراسة.</p>
+                            <p>- البحث قابل للتكرار.</p>
+                            <p>- يستخدم البحث طريقة منهجية لحل المشكلات.</p>
+                            <p>- في البحث، يتم التحكم في العوامل التي ليست قيد الدراسة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="8">
+                    <h3>Different sorts of research (أنواع البحث المختلفة)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">Where do we find research reports?</p>
+                            <p class="english-text">- Books.</p>
+                            <p class="english-text">- Magazines & journals.</p>
+                            <p class="english-text">- Newspapers.</p>
+                            <p class="english-text">- Academic theses.</p>
+                            <p class="english-text">- Authors & researchers.</p>
+                            <p class="english-text">- Library.</p>
+                            <p class="english-text">- Internet search</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>أين نجد تقارير البحث؟</p>
+                            <p>- الكتب.</p>
+                            <p>- المجلات والدوريات.</p>
+                            <p>- الصحف.</p>
+                            <p>- الأطروحات الأكاديمية.</p>
+                            <p>- المؤلفون والباحثون.</p>
+                            <p>- المكتبة.</p>
+                            <p>- البحث على الإنترنت.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="9">
+                    <h3>The difference between quantitative and qualitative research (الفرق بين البحث الكمي والنوعي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Quantitative Research:</strong></p>
+                            <p class="english-text">- Is based on concepts of manipulation and control of phenomena.</p>
+                            <p class="english-text">- Verification of results using empirical data.</p>
+                            <p class="english-text">- Uses deductive or theory testing approach</p>
+                            <p class="english-text">- Objective data</p>
+                            <p class="english-text">- Results presented as statistics</p>
+                            <p class="english-text">- Large sample sizes</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>البحث الكمي:</strong></p>
+                            <p>- يعتمد على مفاهيم التلاعب والتحكم في الظواهر.</p>
+                            <p>- التحقق من النتائج باستخدام البيانات التجريبية.</p>
+                            <p>- يستخدم نهجًا استنتاجيًا أو اختبار النظرية.</p>
+                            <p>- بيانات موضوعية.</p>
+                            <p>- تُقدم النتائج على شكل إحصائيات.</p>
+                            <p>- عينات كبيرة.</p>
+                        </div>
+                    </div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Qualitative Research:</strong></p>
+                            <p class="english-text">- It focuses on gaining insight and understanding about an individual perception of events.</p>
+                            <p class="english-text">- Verification of data through the senses is not called for.</p>
+                            <p class="english-text">- Researcher searches for pattern and themes in data rather than focusing on the testing of hypothesis</p>
+                            <p class="english-text">- Uses an inductive approach, it is not limited by existing theories but rather must be open to new ideas and new theories.</p>
+                            <p class="english-text">- Subjective data.</p>
+                            <p class="english-text">- Small sample size.</p>
+                            <p class="english-text">- Results presented as narrative data</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>البحث النوعي:</strong></p>
+                            <p>- يركز على اكتساب البصيرة والفهم حول إدراك الفرد للأحداث.</p>
+                            <p>- لا يُطلب التحقق من البيانات من خلال الحواس.</p>
+                            <p>- يبحث الباحث عن الأنماط والمواضيع في البيانات بدلاً من التركيز على اختبار الفرضيات.</p>
+                            <p>- يستخدم نهجًا استقرائيًا، لا يقتصر على النظريات الحالية بل يجب أن يكون منفتحًا على الأفكار والنظريات الجديدة.</p>
+                            <p>- بيانات ذاتية.</p>
+                            <p>- عينة صغيرة.</p>
+                            <p>- تُقدم النتائج على شكل بيانات سردية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="10">
+                    <h3>Roles of Nurses in Research (أدوار الممرضات في البحث)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">There are many roles that nurses can assume in association with research studies:</p>
+                            <p class="english-text">- Principle investigator</p>
+                            <p class="english-text">- Member of a research team</p>
+                            <p class="english-text">- Evaluator of research findings</p>
+                            <p class="english-text">- Client advocate during a research study</p>
+                            <p class="english-text">- Subject in research studies.</p>
+                            <p class="english-text">- User of research findings</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>هناك العديد من الأدوار التي يمكن للممرضات أن تتبناها فيما يتعلق بدراسات البحث:</p>
+                            <p>- الباحث الرئيسي.</p>
+                            <p>- عضو في فريق البحث.</p>
+                            <p>- مقيم نتائج البحث.</p>
+                            <p>- مدافع عن العميل أثناء دراسة البحث.</p>
+                            <p>- موضوع في دراسات البحث.</p>
+                            <p>- مستخدم نتائج البحث.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Flashcards -->
+        <div id="page2" class="page">
+            <h1>🎴 Flashcards - البطاقات التعليمية</h1>
+            
+            <div class="flashcard-section">
+                <div class="flashcard" id="flashcard" onclick="flipCard()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h2 id="card-front-text">Research</h2>
+                        </div>
+                        <div class="flashcard-back">
+                            <!-- Will be filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard-counter">
+                    <span id="current-card">1</span> / <span id="total-cards">25</span>
+                </div>
+                
+                <div class="flashcard-controls">
+                    <button onclick="prevCard()">⏮️ Previous - السابق</button>
+                    <button onclick="flipCard()">🔄 Flip - اقلب</button>
+                    <button onclick="speakFlashcard()" class="speak-flashcard-btn">🔊 Pronounce - انطق</button>
+                    <button onclick="nextCard()">Next - التالي ⏭️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Question Bank -->
+        <div id="page3" class="page">
+            <h1>❓ Question Bank - بنك الأسئلة</h1>
+            
+            <div class="question-card numbered-section">
+                <div class="numbered-item" data-number="1">
+                    <h3>What is the definition of nursing research?</h3>
+                    <h4>ما هو تعريف البحث التمريضي؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) The application of medical process to nursing phenomena</div>
+                        <div class="option" onclick="checkAnswer(this, true)">B) The application of scientific process to the phenomena of concern to nursing</div>
+                        <div class="option" onclick="checkAnswer(this, false)">C) The application of traditional knowledge to nursing practice</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) The application of personal experience to nursing care</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: B) The application of scientific process to the phenomena of concern to nursing</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Nursing research is defined as the application of scientific process to the phenomena of concern to nursing. It involves systematic inquiry using disciplined methods to develop knowledge about health and nursing care.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>يُعرّف البحث التمريضي بأنه تطبيق العملية العلمية على الظواهر التي تهم التمريض. يتضمن استقصاءً منهجيًا باستخدام طرق منضبطة لتطوير المعرفة حول الصحة والرعاية التمريضية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <h3>Which of the following is NOT a source of nursing knowledge?</h3>
+                    <h4>أي مما يلي ليس من مصادر المعرفة التمريضية؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) Tradition and authority</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Experience</div>
+                        <div class="option" onclick="checkAnswer(this, false)">C) Scientific research</div>
+                        <div class="option" onclick="checkAnswer(this, true)">D) Random guessing</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: D) Random guessing</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">The main sources of nursing knowledge include: tradition and authority, experience, trial and error, logical reasoning, and scientific research. Random guessing is not considered a valid source of knowledge.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>تشمل المصادر الرئيسية للمعرفة التمريضية: التقاليد والسلطة، والخبرة، والمحاولة والخطأ، والاستدلال المنطقي، والبحث العلمي. التخمين العشوائي لا يعتبر مصدرًا صالحًا للمعرفة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <h3>Which characteristic of nursing research refers to the ability to repeat the study under similar conditions?</h3>
+                    <h4>أي خصيصة من خصائص البحث التمريضي تشير إلى القدرة على تكرار الدراسة في ظروف مماثلة؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) Systematic method</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Control of variables</div>
+                        <div class="option" onclick="checkAnswer(this, true)">C) Replicability</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) Empirical evidence</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: C) Replicability</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Replicability is a key characteristic of nursing research, which means that the study can be repeated under similar conditions to verify the results. This helps establish the reliability and validity of the research findings.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>قابلية التكرار هي خصيصة رئيسية في البحث التمريضي، مما يعني أنه يمكن تكرار الدراسة في ظروف مماثلة للتحقق من النتائج. هذا يساعد في إثبات موثوقية وصحة نتائج البحث.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="4">
+                    <h3>Which type of research uses large sample sizes and presents results as statistics?</h3>
+                    <h4>أي نوع من البحث يستخدم عينات كبيرة ويقدم النتائج على شكل إحصائيات؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, true)">A) Quantitative research</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Qualitative research</div>
+                        <div class="option" onclick="checkAnswer(this, false)">C) Mixed methods research</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) Narrative research</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: A) Quantitative research</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Quantitative research uses large sample sizes and presents results as statistics. It is based on concepts of manipulation and control of phenomena and uses a deductive or theory testing approach with objective data.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>البحث الكمي يستخدم عينات كبيرة ويقدم النتائج على شكل إحصائيات. يعتمد على مفاهيم التلاعب والتحكم في الظواهر ويستخدم نهجًا استنتاجيًا أو اختبار النظرية مع بيانات موضوعية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="5">
+                    <h3>Which role involves a nurse evaluating the findings of research studies?</h3>
+                    <h4>أي دور يتضمن قيام الممرضة بتقييم نتائج دراسات البحث؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) Principle investigator</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Member of a research team</div>
+                        <div class="option" onclick="checkAnswer(this, true)">C) Evaluator of research findings</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) Subject in research studies</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: C) Evaluator of research findings</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">As an evaluator of research findings, a nurse critically appraises research studies to determine their quality, relevance, and applicability to nursing practice. This role is essential for evidence-based practice.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>كمقيم لنتائج البحث، تقوم الممرضة بتقييم نقدي لدراسات البحث لتحديد جودتها وأهميتها وقابليتها للتطبيق في الممارسة التمريضية. هذا الدور ضروري للممارسة القائمة على الأدلة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="6">
+                    <h3>What is the primary purpose of nursing research?</h3>
+                    <h4>ما هو الهدف الأساسي من البحث التمريضي؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) To generate income for healthcare institutions</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) To establish hierarchy among nursing staff</div>
+                        <div class="option" onclick="checkAnswer(this, true)">C) To build a body of nursing knowledge and improve practice</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) To create more documentation requirements</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: C) To build a body of nursing knowledge and improve practice</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">The primary purpose of nursing research is to build a body of nursing knowledge and validate improvements in nursing practice. It aims to make healthcare more efficient and cost-effective while providing answers to problems concerning health maintenance and delivery.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>الهدف الأساسي من البحث التمريضي هو بناء جسم من المعرفة التمريضية والتحقق من صحة التحسينات في الممارسة التمريضية. يهدف إلى جعل الرعاية الصحية أكثر فعالية وكفاءة من حيث التكلفة مع تقديم إجابات للمشكلات المتعلقة بالحفاظ على الصحة وتقديمها.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="7">
+                    <h3>Which type of research focuses on gaining insight and understanding about an individual's perception of events?</h3>
+                    <h4>أي نوع من البحث يركز على اكتساب البصيرة والفهم حول إدراك الفرد للأحداث؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) Quantitative research</div>
+                        <div class="option" onclick="checkAnswer(this, true)">B) Qualitative research</div>
+                        <div class="option" onclick="checkAnswer(this, false)">C) Experimental research</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) Statistical research</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: B) Qualitative research</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Qualitative research focuses on gaining insight and understanding about an individual's perception of events. It uses an inductive approach and presents results as narrative data rather than statistics.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>البحث النوعي يركز على اكتساب البصيرة والفهم حول إدراك الفرد للأحداث. يستخدم نهجًا استقرائيًا ويقدم النتائج على شكل بيانات سردية بدلاً من الإحصائيات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="8">
+                    <h3>Which characteristic of scientific research involves minimizing biased results?</h3>
+                    <h4>أي خصيصة من خصائص البحث العلمي تتضمن تقليل النتائج المتحيزة؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) Systematic methods</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Generalization of results</div>
+                        <div class="option" onclick="checkAnswer(this, true)">C) Control over research situation</div>
+                        <div class="option" onclick="checkAnswer(this, false)">C) Objective data collection</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: C) Control over research situation</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">In scientific research, the researcher tries to exercise as much control as possible over the research situation to minimize biased results. This involves controlling variables and ensuring that the research process is as objective as possible.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>في البحث العلمي، يحاول الباحث ممارسة أكبر قدر ممكن من السيطرة على موقف البحث لتقليل النتائج المتحيزة. يتضمن هذا التحكم في المتغيرات وضمان أن يكون عملية البحث موضوعية قدر الإمكان.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="9">
+                    <h3>Where can you find academic theses as a source of nursing research?</h3>
+                    <h4>أين يمكنك العثور على الأطروحات الأكاديمية كمصدر للبحث التمريضي؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, false)">A) Newspapers</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Magazines</div>
+                        <div class="option" onclick="checkAnswer(this, true)">C) University libraries</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) Social media</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: C) University libraries</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Academic theses are typically found in university libraries or online academic databases. They are valuable sources of nursing research as they contain detailed studies conducted by students pursuing advanced degrees in nursing.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>توجد الأطروحات الأكاديمية عادةً في مكتبات الجامعات أو قواعد البيانات الأكاديمية عبر الإنترنت. تعتبر مصادر قيمة للبحث التمريضي لأنها تحتوي على دراسات مفصلة أجراها الطلاب الذين يسعون للحصول على درجات متقدمة في التمريض.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="10">
+                    <h3>Which role would a nurse assume if they were the primary person responsible for designing and conducting a research study?</h3>
+                    <h4>أي دور ستتخذه الممرضة إذا كانت الشخص المسؤول الرئيسي عن تصميم وإجراء دراسة بحثية؟</h4>
+                    
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, true)">A) Principle investigator</div>
+                        <div class="option" onclick="checkAnswer(this, false)">B) Member of a research team</div>
+                        <div class="option" onclick="checkAnswer(this, false)">C) Evaluator of research findings</div>
+                        <div class="option" onclick="checkAnswer(this, false)">D) User of research findings</div>
+                    </div>
+                    
+                    <div class="explanation" style="display:none;">
+                        <h4>✅ Correct Answer: A) Principle investigator</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">As a principle investigator, a nurse takes the lead role in designing and conducting a research study. This involves developing the research question, methodology, data collection, analysis, and dissemination of results.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>كمحقق رئيسي، تتخذ الممرضة الدور القيادي في تصميم وإجراء دراسة بحثية. يتضمن هذا تطوير سؤال البحث والمنهجية وجمع البيانات والتحليل ونشر النتائج.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Exam Tricks -->
+        <div id="page4" class="page">
+            <h1>💡 Exam Tricks - تريكات الامتحان</h1>
+            
+            <div class="trick-card numbered-section">
+                <div class="numbered-item" data-number="1">
+                    <h3>Q1 Analysis - تحليل السؤال الأول</h3>
+                    <h4>What is the definition of nursing research?</h4>
+                    
+                    <div class="trick-explanation">
+                        <h4>🔍 How to solve?</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text"><strong>Keywords:</strong> "definition", "nursing research"</p>
+                                <p class="english-text"><strong>Why correct:</strong> Look for the option that mentions "scientific process" and "phenomena of concern to nursing"</p>
+                                <p class="english-text"><strong>Trick:</strong> Options A, C, and D use related but incorrect terms (medical process, traditional knowledge, personal experience)</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p><strong>الكلمات المفتاحية:</strong> "تعريف"، "البحث التمريضي"</p>
+                                <p><strong>لماهو صحيح:</strong> ابحث عن الخيار الذي يذكر "العملية العلمية" و"الظواهر التي تهم التمريض"</p>
+                                <p><strong>الخدعة:</strong> الخيارات أ، ج، د تستخدم مصطلحات ذات صلة ولكنها غير صحيحة (العملية الطبية، المعرفة التقليدية، الخبرة الشخصية)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <h3>Q2 Analysis - تحليل السؤال الثاني</h3>
+                    <h4>Which of the following is NOT a source of nursing knowledge?</h4>
+                    
+                    <div class="trick-explanation">
+                        <h4>🔍 How to solve?</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text"><strong>Keywords:</strong> "NOT", "source of nursing knowledge"</p>
+                                <p class="english-text"><strong>Why correct:</strong> The question asks for what is NOT a source, so eliminate all valid sources (tradition, experience, research)</p>
+                                <p class="english-text"><strong>Trick:</strong> "Random guessing" is clearly not a systematic or valid source of knowledge</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p><strong>الكلمات المفتاحية:</strong> "ليس"، "مصدر المعرفة التمريضية"</p>
+                                <p><strong>لما هو صحيح:</strong> السؤال يطلب ما ليس مصدرًا، لذا استبعد جميع المصادر الصالحة (التقاليد، الخبرة، البحث)</p>
+                                <p><strong>الخدعة:</strong> "التخمين العشوائي" ليس مصدرًا منهجيًا أو صالحًا للمعرفة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <h3>Q3 Analysis - تحليل السؤال الثالث</h3>
+                    <h4>Which characteristic of nursing research refers to the ability to repeat the study?</h4>
+                    
+                    <div class="trick-explanation">
+                        <h4>🔍 How to solve?</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text"><strong>Keywords:</strong> "characteristic", "repeat the study"</p>
+                                <p class="english-text"><strong>Why correct:</strong> The term "replicability" directly relates to the ability to repeat or reproduce a study</p>
+                                <p class="english-text"><strong>Trick:</strong> Other options are also characteristics of research but don't specifically relate to repetition</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p><strong>الكلمات المفتاحية:</strong> "خصيصة"، "تكرار الدراسة"</p>
+                                <p><strong>لما هو صحيح:</strong> مصطلح "قابلية التكرار" يتعلق مباشرة بالقدرة على تكرار أو إعادة إنتاج الدراسة</p>
+                                <p><strong>الخدعة:</strong> الخيارات الأخرى هي أيضًا خصائص للبحث ولكنها لا تتعلق بشكل خاص بالتكرار</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="4">
+                    <h3>Q4 Analysis - تحليل السؤال الرابع</h3>
+                    <h4>Which type of research uses large sample sizes and presents results as statistics?</h4>
+                    
+                    <div class="trick-explanation">
+                        <h4>🔍 How to solve?</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text"><strong>Keywords:</strong> "large sample sizes", "statistics"</p>
+                                <p class="english-text"><strong>Why correct:</strong> Quantitative research is characterized by large samples and statistical analysis</p>
+                                <p class="english-text"><strong>Trick:</strong> Qualitative research uses small samples and narrative data, not statistics</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p><strong>الكلمات المفتاحية:</strong> "عينات كبيرة"، "إحصائيات"</p>
+                                <p><strong>لما هو صحيح:</strong> البحث الكمي يتميز بعينات كبيرة والتحليل الإحصائي</p>
+                                <p><strong>الخدعة:</strong> البحث النوعي يستخدم عينات صغيرة وبيانات سردية، وليس إحصائيات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="5">
+                    <h3>Q5 Analysis - تحليل السؤال الخامس</h3>
+                    <h4>Which role involves a nurse evaluating the findings of research studies?</h4>
+                    
+                    <div class="trick-explanation">
+                        <h4>🔍 How to solve?</h4>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text"><strong>Keywords:</strong> "role", "evaluating findings"</p>
+                                <p class="english-text"><strong>Why correct:</strong> The term "evaluator" directly matches the action described in the question</p>
+                                <p class="english-text"><strong>Trick:</strong> Other roles are related to research but don't specifically involve evaluation of findings</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p><strong>الكلمات المفتاحية:</strong> "دور"، "تقييم النتائج"</p>
+                                <p><strong>لما هو صحيح:</strong> مصطلح "مقيم" يتطابق مباشرة مع الإجراء الموصوف في السؤال</p>
+                                <p><strong>الخدعة:</strong> الأدوار الأخرى مرتبطة بالبحث ولكنها لا تتضمن بشكل خاص تقييم النتائج</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="keywords-master-box">
+                    <h2>🔑 Answer Keys - مفاتيح الحل</h2>
+                    <p style="text-align:center; font-size:1.3rem; margin-bottom:2rem;">
+                        <strong>شفت الكلمة دي؟ = الإجابة كذا</strong>
+                    </p>
+                    
+                    <div class="keyword-grid">
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Definition / Define</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Look for "application of scientific process"</div>
+                                <div class="arabic-side">→ ابحث عن "تطبيق العملية العلمية"</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>NOT / Except</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Eliminate all correct options</div>
+                                <div class="arabic-side">→ استبعد جميع الخيارات الصحيحة</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Repeat / Replicate</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Replicability</div>
+                                <div class="arabic-side">→ الإجابة = قابلية التكرار</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Large sample / Statistics</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Quantitative research</div>
+                                <div class="arabic-side">→ الإجابة = البحث الكمي</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Evaluating findings</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Evaluator of research findings</div>
+                                <div class="arabic-side">→ الإجابة = مقيم نتائج البحث</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Primary purpose</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Build knowledge & improve practice</div>
+                                <div class="arabic-side">→ الإجابة = بناء المعرفة وتحسين الممارسة</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Insight / Perception</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Qualitative research</div>
+                                <div class="arabic-side">→ الإجابة = البحث النوعي</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Minimize bias</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Control over research situation</div>
+                                <div class="arabic-side">→ الإجابة = السيطرة على موقف البحث</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Academic theses</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = University libraries</div>
+                                <div class="arabic-side">→ الإجابة = مكتبات الجامعات</div>
+                            </div>
+                        </div>
+                        
+                        <div class="keyword-item">
+                            <div class="keyword-header">
+                                <span class="keyword-icon">🔴</span>
+                                <h4>Primary responsible</h4>
+                            </div>
+                            <div class="dual-text-row">
+                                <div class="english-side">→ Answer = Principle investigator</div>
+                                <div class="arabic-side">→ الإجابة = الباحث الرئيسي</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Final Review -->
+        <div id="page5" class="page">
+            <h1>📝 Final Review - المراجعة النهائية</h1>
+            
+            <div class="concept-slide numbered-section">
+                <div class="numbered-item" data-number="1">
+                    <h3>Research and Nursing Research (البحث والبحث التمريضي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Research:</strong> A systematic process of gathering information to gain, expand or validate knowledge about health and responses to health problems.</p>
+                            <p class="english-text"><strong>Nursing Research:</strong> The application of scientific process to the phenomena of concern to nursing.</p>
+                            <p class="english-text">Nursing research builds a body of knowledge, validates improvements in practice, makes healthcare efficient, and provides answers to health-related problems.</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>البحث:</strong> عملية منهجية لجمع المعلومات بهدف اكتساب المعرفة أو توسيعها أو التحقق من صحتها حول الصحة والاستجابات لمشاكل الصحة.</p>
+                            <p><strong>البحث التمريضي:</strong> تطبيق العملية العلمية على الظواهر التي تهم التمريض.</p>
+                            <p>البحث التمريضي يبني جسمًا من المعرفة، يتحقق من صحة التحسينات في الممارسة، يجعل الرعاية الصحية فعالة، ويقدم إجابات للمشكلات المتعلقة بالصحة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <h3>Sources of Nursing Knowledge (مصادر المعرفة التمريضية)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">1. Tradition and authority</p>
+                            <p class="english-text">2. Experience</p>
+                            <p class="english-text">3. Trial and error</p>
+                            <p class="english-text">4. Logical reasoning</p>
+                            <p class="english-text">5. Scientific research (most reliable)</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>1. التقاليد والسلطة</p>
+                            <p>2. الخبرة</p>
+                            <p>3. المحاولة والخطأ</p>
+                            <p>4. الاستدلال المنطقي</p>
+                            <p>5. البحث العلمي (الأكثر موثوقية)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <h3>Scientific Research Characteristics (خصائص البحث العلمي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">- Systematic, orderly, and objective methods</p>
+                            <p class="english-text">- Unbiased data collection</p>
+                            <p class="english-text">- Control over research situation</p>
+                            <p class="english-text">- Ability to generalize results</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>- طرق منهجية ومنظمة وموضوعية</p>
+                            <p>- جمع بيانات غير متحيزة</p>
+                            <p>- سيطرة على موقف البحث</p>
+                            <p>- القدرة على تعميم النتائج</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="4">
+                    <h3>Nursing Research Characteristics (خصائص البحث التمريضي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">- Directed toward problem solution</p>
+                            <p class="english-text">- Based on empirical evidence</p>
+                            <p class="english-text">- Precise observation and accurate description</p>
+                            <p class="english-text">- Requires patience and courage</p>
+                            <p class="english-text">- Researcher experience with the problem</p>
+                            <p class="english-text">- Replicable</p>
+                            <p class="english-text">- Systematic problem-solving method</p>
+                            <p class="english-text">- Control of non-study factors</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>- موجه نحو حل المشكلات</p>
+                            <p>- يعتمد على الأدلة التجريبية</p>
+                            <p>- ملاحظة دقيقة ووصف دقيق</p>
+                            <p>- يتطلب الصبر والشجاعة</p>
+                            <p>- خبرة الباحث بالمشكلة</p>
+                            <p>- قابل للتكرار</p>
+                            <p>- طريقة منهجية لحل المشكلات</p>
+                            <p>- التحكم في العوامل غير قيد الدراسة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="5">
+                    <h3>Quantitative vs Qualitative Research (البحث الكمي مقابل البحث النوعي)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Quantitative:</strong></p>
+                            <p class="english-text">- Manipulation and control of phenomena</p>
+                            <p class="english-text">- Empirical data verification</p>
+                            <p class="english-text">- Deductive approach</p>
+                            <p class="english-text">- Objective data</p>
+                            <p class="english-text">- Statistical results</p>
+                            <p class="english-text">- Large samples</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>كمي:</strong></p>
+                            <p>- التلاعب والتحكم في الظواهر</p>
+                            <p>- التحقق من البيانات التجريبية</p>
+                            <p>- النهج الاستنتاجي</p>
+                            <p>- بيانات موضوعية</p>
+                            <p>- نتائج إحصائية</p>
+                            <p>- عينات كبيرة</p>
+                        </div>
+                    </div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text"><strong>Qualitative:</strong></p>
+                            <p class="english-text">- Insight into individual perceptions</p>
+                            <p class="english-text">- No sensory verification needed</p>
+                            <p class="english-text">- Pattern and theme identification</p>
+                            <p class="english-text">- Inductive approach</p>
+                            <p class="english-text">- Subjective data</p>
+                            <p class="english-text">- Narrative results</p>
+                            <p class="english-text">- Small samples</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p><strong>نوعي:</strong></p>
+                            <p>- بصرة في الإدراكات الفردية</p>
+                            <p>- لا حاجة للتحقق الحسي</p>
+                            <p>- تحديد الأنماط والمواضيع</p>
+                            <p>- النهج الاستقرائي</p>
+                            <p>- بيانات ذاتية</p>
+                            <p>- نتائج سردية</p>
+                            <p>- عينات صغيرة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="6">
+                    <h3>Roles of Nurses in Research (أدوار الممرضات في البحث)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">1. Principle investigator - leads the research</p>
+                            <p class="english-text">2. Member of a research team - contributes to research</p>
+                            <p class="english-text">3. Evaluator of research findings - critically appraises research</p>
+                            <p class="english-text">4. Client advocate - protects participants' rights</p>
+                            <p class="english-text">5. Subject in research - participates as a research subject</p>
+                            <p class="english-text">6. User of research findings - applies evidence to practice</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>1. الباحث الرئيسي - يقود البحث</p>
+                            <p>2. عضو في فريق البحث - يساهم في البحث</p>
+                            <p>3. مقيم نتائج البحث - يقيم البحث بشكل نقدي</p>
+                            <p>4. مدافع عن العميل - يحمي حقوق المشاركين</p>
+                            <p>5. موضوع في البحث - يشارك كموضوع بحثي</p>
+                            <p>6. مستخدم نتائج البحث - يطبق الأدلة على الممارسة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="7">
+                    <h3>Research Report Sources (مصادر تقارير البحث)</h3>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <p class="english-text">- Books</p>
+                            <p class="english-text">- Magazines & journals</p>
+                            <p class="english-text">- Newspapers</p>
+                            <p class="english-text">- Academic theses</p>
+                            <p class="english-text">- Authors & researchers</p>
+                            <p class="english-text">- Library</p>
+                            <p class="english-text">- Internet search</p>
+                        </div>
+                        <div class="arabic-side">
+                            <p>- الكتب</p>
+                            <p>- المجلات والدوريات</p>
+                            <p>- الصحف</p>
+                            <p>- الأطروحات الأكاديمية</p>
+                            <p>- المؤلفون والباحثون</p>
+                            <p>- المكتبة</p>
+                            <p>- البحث على الإنترنت</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Key Comparisons -->
+        <div id="page6" class="page">
+            <h1>🔄 Key Comparisons - أهم المقارنات</h1>
+            
+            <div class="comparison-container numbered-section">
+                <div class="numbered-item" data-number="1">
+                    <h2>Comparison 1</h2>
+                    <h3>Quantitative vs Qualitative Research</h3>
+                    
+                    <div class="comparison-table">
+                        <div class="comparison-header">
+                            <div class="comparison-title-en">Quantitative Research</div>
+                            <div class="comparison-vs">VS</div>
+                            <div class="comparison-title-ar">Qualitative Research</div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Focus:</h4>
+                                <p>Manipulation and control of phenomena</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Focus:</h4>
+                                <p>Gaining insight into individual perceptions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>التركيز:</h4>
+                                <p>التلاعب والتحكم في الظواهر</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>التركيز:</h4>
+                                <p>اكتساب البصرة في الإدراكات الفردية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Approach:</h4>
+                                <p>Deductive or theory testing</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Approach:</h4>
+                                <p>Inductive, open to new theories</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>النهج:</h4>
+                                <p>استنتاجي أو اختبار النظرية</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>النهج:</h4>
+                                <p>استقرائي، منفتح على نظريات جديدة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Data Type:</h4>
+                                <p>Objective data</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Data Type:</h4>
+                                <p>Subjective data</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>نوع البيانات:</h4>
+                                <p>بيانات موضوعية</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>نوع البيانات:</h4>
+                                <p>بيانات ذاتية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Sample Size:</h4>
+                                <p>Large samples</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Sample Size:</h4>
+                                <p>Small samples</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>حجم العينة:</h4>
+                                <p>عينات كبيرة</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>حجم العينة:</h4>
+                                <p>عينات صغيرة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Results:</h4>
+                                <p>Presented as statistics</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Results:</h4>
+                                <p>Presented as narrative data</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>النتائج:</h4>
+                                <p>تُقدم على شكل إحصائيات</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>النتائج:</h4>
+                                <p>تُقدم على شكل بيانات سردية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <h2>Comparison 2</h2>
+                    <h3>Sources of Nursing Knowledge</h3>
+                    
+                    <div class="comparison-table">
+                        <div class="comparison-header">
+                            <div class="comparison-title-en">Traditional Sources</div>
+                            <div class="comparison-vs">VS</div>
+                            <div class="comparison-title-ar">Scientific Research</div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Basis:</h4>
+                                <p>Tradition, authority, experience</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Basis:</h4>
+                                <p>Systematic investigation, empirical evidence</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>الأساس:</h4>
+                                <p>التقاليد، السلطة، الخبرة</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>الأساس:</h4>
+                                <p>التحقيق المنهجي، الأدلة التجريبية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Reliability:</h4>
+                                <p>Variable, often subjective</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Reliability:</h4>
+                                <p>High, objective, verifiable</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>الموثوقية:</h4>
+                                <p>متغيرة، غالبًا ذاتية</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>الموثوقية:</h4>
+                                <p>عالية، موضوعية، قابلة للتحقق</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Application:</h4>
+                                <p>Based on precedent or personal judgment</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Application:</h4>
+                                <p>Evidence-based practice</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>التطبيق:</h4>
+                                <p>بناءً على السابقة أو الحكم الشخصي</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>التطبيق:</h4>
+                                <p>الممارسة القائمة على الأدلة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <h2>Comparison 3</h2>
+                    <h3>Nursing Roles in Research</h3>
+                    
+                    <div class="comparison-table">
+                        <div class="comparison-header">
+                            <div class="comparison-title-en">Research Producer</div>
+                            <div class="comparison-vs">VS</div>
+                            <div class="comparison-title-ar">Research Consumer</div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Roles:</h4>
+                                <p>Principle investigator, Research team member</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Roles:</h4>
+                                <p>Evaluator of findings, User of research findings</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>الأدوار:</h4>
+                                <p>الباحث الرئيسي، عضو فريق البحث</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>الأدوار:</h4>
+                                <p>مقيم النتائج، مستخدم نتائج البحث</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Activities:</h4>
+                                <p>Designing studies, Collecting data, Analyzing results</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Activities:</h4>
+                                <p>Reading research, Critically appraising, Applying findings</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>الأنشطة:</h4>
+                                <p>تصميم الدراسات، جمع البيانات، تحليل النتائج</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>الأنشطة:</h4>
+                                <p>قراءة البحث، التقييم النقدي، تطبيق النتائج</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="comparison-cell-left">
+                                <h4>Skills Required:</h4>
+                                <p>Research methodology, Statistics, Data analysis</p>
+                            </div>
+                            <div class="comparison-cell-right">
+                                <h4>Skills Required:</h4>
+                                <p>Critical appraisal, Evidence synthesis, Practice integration</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-row-ar">
+                            <div class="comparison-cell-left-ar">
+                                <h4>المهارات المطلوبة:</h4>
+                                <p>منهجية البحث، الإحصاء، تحليل البيانات</p>
+                            </div>
+                            <div class="comparison-cell-right-ar">
+                                <h4>المهارات المطلوبة:</h4>
+                                <p>التقييم النقدي، تركيب الأدلة، تكامل الممارسة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 7: Audio Dictionary -->
+        <div id="page7" class="page">
+            <h1>🔊 Audio Dictionary - القاموس الصوتي</h1>
+            
+            <div class="numbered-section">
+                <div class="numbered-item" data-number="1">
+                    <div class="glossary-item">
+                        <h3>Research</h3>
+                        <h4>البحث</h4>
+                        <button class="speak-btn" onclick="speakText('Research')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">A systematic process of gathering information to gain, expand or validate knowledge.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>عملية منهجية لجمع المعلومات بهدف اكتساب المعرفة أو توسيعها أو التحقق من صحتها.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <div class="glossary-item">
+                        <h3>Nursing Research</h3>
+                        <h4>البحث التمريضي</h4>
+                        <button class="speak-btn" onclick="speakText('Nursing Research')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">The application of scientific process to the phenomena of concern to nursing.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>تطبيق العملية العلمية على الظواهر التي تهم التمريض.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <div class="glossary-item">
+                        <h3>Empirical Evidence</h3>
+                        <h4>الأدلة التجريبية</h4>
+                        <button class="speak-btn" onclick="speakText('Empirical Evidence')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Information acquired by observation or experimentation.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>المعلومات التي يتم الحصول عليها من خلال الملاحظة أو التجربة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="4">
+                    <div class="glossary-item">
+                        <h3>Quantitative Research</h3>
+                        <h4>البحث الكمي</h4>
+                        <button class="speak-btn" onclick="speakText('Quantitative Research')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Research based on numerical data and statistical analysis.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>البحث القائم على البيانات الرقمية والتحليل الإحصائي.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="5">
+                    <div class="glossary-item">
+                        <h3>Qualitative Research</h3>
+                        <h4>البحث النوعي</h4>
+                        <button class="speak-btn" onclick="speakText('Qualitative Research')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Research focused on understanding phenomena through narrative data.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>البحث المركز على فهم الظواهر من خلال البيانات السردية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="6">
+                    <div class="glossary-item">
+                        <h3>Replicability</h3>
+                        <h4>قابلية التكرار</h4>
+                        <button class="speak-btn" onclick="speakText('Replicability')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">The ability to reproduce research results under similar conditions.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>القدرة على إعادة إنتاج نتائج البحث في ظروف مماثلة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="7">
+                    <div class="glossary-item">
+                        <h3>Principle Investigator</h3>
+                        <h4>الباحث الرئيسي</h4>
+                        <button class="speak-btn" onclick="speakText('Principle Investigator')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">The primary researcher responsible for designing and conducting a study.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>الباحث الرئيسي المسؤول عن تصميم وإجراء دراسة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="8">
+                    <div class="glossary-item">
+                        <h3>Evidence-Based Practice</h3>
+                        <h4>الممارسة القائمة على الأدلة</h4>
+                        <button class="speak-btn" onclick="speakText('Evidence-Based Practice')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">The integration of best research evidence with clinical expertise and patient values.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>تكامل أفضل أدلة البحث مع الخبرة السريرية وقيم المريض.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="9">
+                    <div class="glossary-item">
+                        <h3>Deductive Approach</h3>
+                        <h4>النهج الاستنتاجي</h4>
+                        <button class="speak-btn" onclick="speakText('Deductive Approach')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Research approach that moves from general theory to specific observations.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>نهج بحثي ينتقل من النظرية العامة إلى الملاحظات المحددة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="10">
+                    <div class="glossary-item">
+                        <h3>Inductive Approach</h3>
+                        <h4>النهج الاستقرائي</h4>
+                        <button class="speak-btn" onclick="speakText('Inductive Approach')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Research approach that moves from specific observations to broader generalizations.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>نهج بحثي ينتقل من الملاحظات المحددة إلى تعميمات أوسع.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="11">
+                    <div class="glossary-item">
+                        <h3>Systematic</h3>
+                        <h4>منهجي</h4>
+                        <button class="speak-btn" onclick="speakText('Systematic')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Following a planned, orderly method or procedure.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>اتباع طريقة أو إجراء مخطط ومنظم.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="12">
+                    <div class="glossary-item">
+                        <h3>Objective Data</h3>
+                        <h4>البيانات الموضوعية</h4>
+                        <button class="speak-btn" onclick="speakText('Objective Data')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Information that is observable and measurable by others.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>المعلومات التي يمكن ملاحظتها وقياسها من قبل الآخرين.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="13">
+                    <div class="glossary-item">
+                        <h3>Subjective Data</h3>
+                        <h4>البيانات الذاتية</h4>
+                        <button class="speak-btn" onclick="speakText('Subjective Data')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Information that is based on personal opinions or feelings.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>المعلومات القائمة على الآراء أو المشاعر الشخصية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="14">
+                    <div class="glossary-item">
+                        <h3>Client Advocate</h3>
+                        <h4>مدافع عن العميل</h4>
+                        <button class="speak-btn" onclick="speakText('Client Advocate')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">A role in research where the nurse protects the rights and welfare of participants.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>دور في البحث حيث تحمي الممرضة حقوق ورفاهية المشاركين.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="15">
+                    <div class="glossary-item">
+                        <h3>Academic Theses</h3>
+                        <h4>الأطروحات الأكاديمية</h4>
+                        <button class="speak-btn" onclick="speakText('Academic Theses')">🔊 Pronounce</button>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">Scholarly documents submitted in support of candidature for an academic degree.</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>وثائق علمية تُقدم لدعم الترشيح للحصول على درجة أكاديمية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 8: Important Numbers -->
+        <div id="page8" class="page">
+            <h1>🔢 Important Numbers - الأرقام المهمة</h1>
+            
+            <div class="numbered-section">
+                <div class="numbered-item" data-number="1">
+                    <div class="number-card">
+                        <h3>Number of Nursing Research Characteristics</h3>
+                        <h4>عدد خصائص البحث التمريضي</h4>
+                        <div class="number-highlight">8</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Directed toward problem solution</p>
+                                <p class="english-text">2. Based on empirical evidence</p>
+                                <p class="english-text">3. Precise observation and accurate description</p>
+                                <p class="english-text">4. Marked by patience and courage</p>
+                                <p class="english-text">5. Requires researcher experience</p>
+                                <p class="english-text">6. Replicable</p>
+                                <p class="english-text">7. Uses systematic method</p>
+                                <p class="english-text">8. Controls non-study factors</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. موجه نحو حل المشكلات</p>
+                                <p>2. يعتمد على الأدلة التجريبية</p>
+                                <p>3. ملاحظة دقيقة ووصف دقيق</p>
+                                <p>4. يتميز بالصبر والشجاعة</p>
+                                <p>5. يتطلب خبرة الباحث</p>
+                                <p>6. قابل للتكرار</p>
+                                <p>7. يستخدم طريقة منهجية</p>
+                                <p>8. يتحكم في العوامل غير قيد الدراسة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="2">
+                    <div class="number-card">
+                        <h3>Number of Sources of Nursing Knowledge</h3>
+                        <h4>عدد مصادر المعرفة التمريضية</h4>
+                        <div class="number-highlight">5</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Tradition and authority</p>
+                                <p class="english-text">2. Experience</p>
+                                <p class="english-text">3. Trial and error</p>
+                                <p class="english-text">4. Logical reasoning</p>
+                                <p class="english-text">5. Scientific research</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. التقاليد والسلطة</p>
+                                <p>2. الخبرة</p>
+                                <p>3. المحاولة والخطأ</p>
+                                <p>4. الاستدلال المنطقي</p>
+                                <p>5. البحث العلمي</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="3">
+                    <div class="number-card">
+                        <h3>Number of Roles of Nurses in Research</h3>
+                        <h4>عدد أدوار الممرضات في البحث</h4>
+                        <div class="number-highlight">6</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Principle investigator</p>
+                                <p class="english-text">2. Member of a research team</p>
+                                <p class="english-text">3. Evaluator of research findings</p>
+                                <p class="english-text">4. Client advocate during research</p>
+                                <p class="english-text">5. Subject in research studies</p>
+                                <p class="english-text">6. User of research findings</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. الباحث الرئيسي</p>
+                                <p>2. عضو في فريق البحث</p>
+                                <p>3. مقيم نتائج البحث</p>
+                                <p>4. مدافع عن العميل أثناء البحث</p>
+                                <p>5. موضوع في دراسات البحث</p>
+                                <p>6. مستخدم نتائج البحث</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="4">
+                    <div class="number-card">
+                        <h3>Number of Research Report Sources</h3>
+                        <h4>عدد مصادر تقارير البحث</h4>
+                        <div class="number-highlight">7</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Books</p>
+                                <p class="english-text">2. Magazines & journals</p>
+                                <p class="english-text">3. Newspapers</p>
+                                <p class="english-text">4. Academic theses</p>
+                                <p class="english-text">5. Authors & researchers</p>
+                                <p class="english-text">6. Library</p>
+                                <p class="english-text">7. Internet search</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. الكتب</p>
+                                <p>2. المجلات والدوريات</p>
+                                <p>3. الصحف</p>
+                                <p>4. الأطروحات الأكاديمية</p>
+                                <p>5. المؤلفون والباحثون</p>
+                                <p>6. المكتبة</p>
+                                <p>7. البحث على الإنترنت</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="5">
+                    <div class="number-card">
+                        <h3>Number of Scientific Research Characteristics</h3>
+                        <h4>عدد خصائص البحث العلمي</h4>
+                        <div class="number-highlight">4</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Systematic, orderly, and objective methods</p>
+                                <p class="english-text">2. Unbiased data collection</p>
+                                <p class="english-text">3. Control over research situation</p>
+                                <p class="english-text">4. Ability to generalize results</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. طرق منهجية ومنظمة وموضوعية</p>
+                                <p>2. جمع بيانات غير متحيزة</p>
+                                <p>3. سيطرة على موقف البحث</p>
+                                <p>4. القدرة على تعميم النتائج</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="6">
+                    <div class="number-card">
+                        <h3>Number of Key Differences Between Quantitative and Qualitative Research</h3>
+                        <h4>عدد الفروقات الرئيسية بين البحث الكمي والنوعي</h4>
+                        <div class="number-highlight">7</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Focus (manipulation vs insight)</p>
+                                <p class="english-text">2. Verification (empirical vs sensory)</p>
+                                <p class="english-text">3. Approach (deductive vs inductive)</p>
+                                <p class="english-text">4. Data type (objective vs subjective)</p>
+                                <p class="english-text">5. Sample size (large vs small)</p>
+                                <p class="english-text">6. Results (statistics vs narrative)</p>
+                                <p class="english-text">7. Theory testing vs theory generation</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. التركيز (التلاعب مقابل البصيرة)</p>
+                                <p>2. التحقق (تجريبي مقابل حسي)</p>
+                                <p>3. النهج (استنتاجي مقابل استقرائي)</p>
+                                <p>4. نوع البيانات (موضوعي مقابل ذاتي)</p>
+                                <p>5. حجم العينة (كبير مقابل صغير)</p>
+                                <p>6. النتائج (إحصائيات مقابل سرد)</p>
+                                <p>7. اختبار النظرية مقابل توليد النظرية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="numbered-item" data-number="7">
+                    <div class="number-card">
+                        <h3>Number of Importance Points for Nursing Research</h3>
+                        <h4>عدد نقاط أهمية البحث التمريضي</h4>
+                        <div class="number-highlight">6</div>
+                        <div class="dual-text-row">
+                            <div class="english-side">
+                                <p class="english-text">1. Build a body of nursing knowledge</p>
+                                <p class="english-text">2. Validate improvements in nursing practice</p>
+                                <p class="english-text">3. Make healthcare efficient and cost effective</p>
+                                <p class="english-text">4. Provide answers to health problems</p>
+                                <p class="english-text">5. Help determine education-related areas</p>
+                                <p class="english-text">6. Base for judgments on experience, tradition, or opinions</p>
+                            </div>
+                            <div class="arabic-side">
+                                <p>1. بناء جسم من المعرفة التمريضية</p>
+                                <p>2. التحقق من صحة التحسينات في الممارسة التمريضية</p>
+                                <p>3. جعل الرعاية الصحية فعالة ومن حيث التكلفة</p>
+                                <p>4. تقديم إجابات لمشاكل الصحة</p>
+                                <p>5. المساعدة في تحديد المجالات المتعلقة بالتعليم</p>
+                                <p>6. أساس للأحكام على الخبرة أو التقاليد أو الآراء</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="font-size:1.8rem; margin-bottom:1.5rem;">📞 تواصل معنا - Contact Us</h3>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/201121833902" target="_blank" class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span class="contact-text">WhatsApp - واتساب</span>
+                    <span class="contact-number">01121833902</span>
+                </a>
+                
+                <a href="tel:+201012575443" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span class="contact-text">Call - اتصال</span>
+                    <span class="contact-number">01012575443</span>
+                </a>
+                
+                <a href="https://www.facebook.com/share/1CjgYdbne7/" target="_blank" class="contact-item">
+                    <span class="contact-icon">👤</span>
+                    <span class="contact-text">Facebook - فيسبوك</span>
+                    <span class="contact-number">تابعنا</span>
+                </a>
+            </div>
+            
+            <div class="footer-dedication">
+                <div class="dedication-icon">🤲</div>
+                <h3>صدقة جارية</h3>
+                <p>
+                    اللهم اجعل هذا العمل في ميزان حسناتي<br>
+                    وصدقة جارية لعمتي رحمة الله عليها<br>
+                    ولجميع المسلمين والمسلمات<br>
+                    الأحياء منهم والأموات<br><br>
+                    
+                    <strong>اللهم اغفر لهم وارحمهم وعافهم واعف عنهم<br>
+                    وأكرم نزلهم ووسع مدخلهم<br>
+                    واغسلهم بالماء والثلج والبرد<br>
+                    ونقهم من الخطايا كما ينقى الثوب الأبيض من الدنس<br>
+                    وأبدلهم داراً خيراً من دارهم وأهلاً خيراً من أهلهم<br>
+                    وأدخلهم الجنة وأعذهم من عذاب القبر ومن عذاب النار<br>
+                    واجعل قبورهم روضة من رياض الجنة</strong><br><br>
+                    
+                    آمين يا رب العالمين 🤲
+                </p>
+            </div>
+            
+            <div class="footer-developer">
+                <p style="font-size:1.3rem; font-weight:700; margin-top:3rem;">
+                    Developed with ❤️ by <span style="background: linear-gradient(135deg, #FFD700, #FF6B6B); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Mohamed Salah</span>
+                </p>
+                <p style="font-size:1.1rem; margin-top:0.5rem; opacity:0.9;">
+                    © 2025 - All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Welcome Screen
+        setTimeout(() => {
+            const w = document.getElementById('welcome-screen');
+            w.style.opacity = '0';
+            setTimeout(() => w.style.display = 'none', 500);
+        }, 4000);
+
+        // Header Hide on Scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            let scroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            if (scroll > lastScroll && scroll > 100) {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScroll = scroll;
+        });
+
+        // Page Navigation
+        function navigateToPage(id, link) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(id).classList.add('active-page');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('dark', isDark);
+            document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Check for saved dark mode preference
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('dark') === 'true') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+            updateFlashcard();
+        });
+
+        // Flashcards Data
+        const flashcardsData = [
+            {
+                front: "Research",
+                back: {
+                    term: "Research",
+                    translation: "البحث",
+                    english: "- Systematic process of gathering information<br>- To gain, expand or validate knowledge<br>- About health and responses to health problems",
+                    arabic: "- عملية منهجية لجمع المعلومات<br>- لاكتساب المعرفة أو توسيعها أو التحقق من صحتها<br>- حول الصحة والاستجابات لمشاكل الصحة"
+                }
+            },
+            {
+                front: "Nursing Research",
+                back: {
+                    term: "Nursing Research",
+                    translation: "البحث التمريضي",
+                    english: "- Application of scientific process<br>- To phenomena of concern to nursing<br>- Builds body of nursing knowledge",
+                    arabic: "- تطبيق العملية العلمية<br>- على الظواهر التي تهم التمريض<br>- يبني جسمًا من المعرفة التمريضية"
+                }
+            },
+            {
+                front: "Sources of Nursing Knowledge",
+                back: {
+                    term: "Sources of Nursing Knowledge",
+                    translation: "مصادر المعرفة التمريضية",
+                    english: "- Tradition and authority<br>- Experience<br>- Trial and error<br>- Logical reasoning<br>- Scientific research",
+                    arabic: "- التقاليد والسلطة<br>- الخبرة<br>- المحاولة والخطأ<br>- الاستدلال المنطقي<br>- البحث العلمي"
+                }
+            },
+            {
+                front: "Scientific Research",
+                back: {
+                    term: "Scientific Research",
+                    translation: "البحث العلمي",
+                    english: "- Systematic, orderly, and objective methods<br>- Unbiased data collection<br>- Control over research situation<br>- Ability to generalize results",
+                    arabic: "- طرق منهجية ومنظمة وموضوعية<br>- جمع بيانات غير متحيزة<br>- سيطرة على موقف البحث<br>- القدرة على تعميم النتائج"
+                }
+            },
+            {
+                front: "Importance of Nursing Research",
+                back: {
+                    term: "Importance of Nursing Research",
+                    translation: "أهمية البحث التمريضي",
+                    english: "- Build a body of nursing knowledge<br>- Validate improvements in practice<br>- Make healthcare efficient and cost effective<br>- Provide answers to health problems",
+                    arabic: "- بناء جسم من المعرفة التمريضية<br>- التحقق من صحة التحسينات في الممارسة<br>- جعل الرعاية الصحية فعالة ومن حيث التكلفة<br>- تقديم إجابات لمشاكل الصحة"
+                }
+            },
+            {
+                front: "Characteristics of Nursing Research",
+                back: {
+                    term: "Characteristics of Nursing Research",
+                    translation: "خصائص البحث التمريضي",
+                    english: "- Directed toward problem solution<br>- Based on empirical evidence<br>- Precise observation and accurate description<br>- Replicable<br>- Uses systematic method",
+                    arabic: "- موجه نحو حل المشكلات<br>- يعتمد على الأدلة التجريبية<br>- ملاحظة دقيقة ووصف دقيق<br>- قابل للتكرار<br>- يستخدم طريقة منهجية"
+                }
+            },
+            {
+                front: "Quantitative Research",
+                back: {
+                    term: "Quantitative Research",
+                    translation: "البحث الكمي",
+                    english: "- Based on manipulation and control<br>- Verification using empirical data<br>- Uses deductive approach<br>- Objective data<br>- Results as statistics<br>- Large sample sizes",
+                    arabic: "- يعتمد على التلاعب والتحكم<br>- التحقق باستخدام البيانات التجريبية<br>- يستخدم نهجًا استنتاجيًا<br>- بيانات موضوعية<br>- نتائج على شكل إحصائيات<br>- عينات كبيرة"
+                }
+            },
+            {
+                front: "Qualitative Research",
+                back: {
+                    term: "Qualitative Research",
+                    translation: "البحث النوعي",
+                    english: "- Focus on individual perception<br>- No sensory verification needed<br>- Searches for patterns and themes<br>- Uses inductive approach<br>- Subjective data<br>- Small sample size<br>- Narrative results",
+                    arabic: "- يركز على الإدراك الفردي<br>- لا حاجة للتحقق الحسي<br>- يبحث عن الأنماط والمواضيع<br>- يستخدم نهجًا استقرائيًا<br>- بيانات ذاتية<br>- عينة صغيرة<br>- نتائج سردية"
+                }
+            },
+            {
+                front: "Principle Investigator",
+                back: {
+                    term: "Principle Investigator",
+                    translation: "الباحث الرئيسي",
+                    english: "- Primary researcher responsible for study<br>- Designs the research<br>- Leads the research team<br>- Responsible for ethical considerations<br>- Manages resources and timeline",
+                    arabic: "- الباحث الرئيسي المسؤول عن الدراسة<br>- يصمم البحث<br>- يقود فريق البحث<br>- مسؤول عن الاعتبارات الأخلاقية<br>- يدير الموارد والجدول الزمني"
+                }
+            },
+            {
+                front: "Research Team Member",
+                back: {
+                    term: "Research Team Member",
+                    translation: "عضو فريق البحث",
+                    english: "- Contributes to research process<br>- May collect data<br>- May assist with analysis<br>- Supports principle investigator<br>- Brings specific expertise",
+                    arabic: "- يساهم في عملية البحث<br>- قد يجمع البيانات<br>- قد يساعد في التحليل<br>- يدعم الباحث الرئيسي<br>- يجلب خبرة محددة"
+                }
+            },
+            {
+                front: "Evaluator of Research Findings",
+                back: {
+                    term: "Evaluator of Research Findings",
+                    translation: "مقيم نتائج البحث",
+                    english: "- Critically appraises research<br>- Determines quality and relevance<br>- Assesses applicability to practice<br>- Identifies strengths and limitations<br>- Contributes to evidence-based practice",
+                    arabic: "- يقيم البحث بشكل نقدي<br>- يحدد الجودة والأهمية<br>- يقيس قابلية التطبيق في الممارسة<br>- يحدد نقاط القوة والقيود<br>- يساهم في الممارسة القائمة على الأدلة"
+                }
+            },
+            {
+                front: "Client Advocate",
+                back: {
+                    term: "Client Advocate",
+                    translation: "مدافع عن العميل",
+                    english: "- Protects participants' rights<br>- Ensures informed consent<br>- Monitors for adverse effects<br>- Represents participants' interests<br>- Maintains ethical standards",
+                    arabic: "- يحمي حقوق المشاركين<br>- يضمان الموافقة المستنيرة<br>- يراقب الآثار الضارة<br>- يمثل مصالح المشاركين<br>- يحافظ على المعايير الأخلاقية"
+                }
+            },
+            {
+                front: "Research Subject",
+                back: {
+                    term: "Research Subject",
+                    translation: "موضوع البحث",
+                    english: "- Participates in research studies<br>- Provides data<br>- May receive intervention<br>- Rights protected by ethics committees<br>- Contributes to knowledge development",
+                    arabic: "- يشارك في دراسات البحث<br>- يوفر البيانات<br>- قد يتلقى تدخلًا<br>- حقوقه محمية من قبل اللجان الأخلاقية<br>- يساهم في تطوير المعرفة"
+                }
+            },
+            {
+                front: "User of Research Findings",
+                back: {
+                    term: "User of Research Findings",
+                    translation: "مستخدم نتائج البحث",
+                    english: "- Applies evidence to practice<br>- Implements research-based interventions<br>- Evaluates effectiveness in practice<br>- Contributes to quality improvement<br>- Bridges research-practice gap",
+                    arabic: "- يطبق الأدلة على الممارسة<br>- ينفذ التدخلات القائمة على البحث<br>- يقيم الفعالية في الممارسة<br>- يساهم في تحسين الجودة<br>- يربط الفجوة بين البحث والممارسة"
+                }
+            },
+            {
+                front: "Empirical Evidence",
+                back: {
+                    term: "Empirical Evidence",
+                    translation: "الأدلة التجريبية",
+                    english: "- Information acquired by observation<br>- Gained through experimentation<br>- Verifiable by others<br>- Objective and measurable<br>- Foundation of scientific knowledge",
+                    arabic: "- معلومات مكتسبة بالملاحظة<br>- يتم الحصول عليها من خلال التجربة<br>- قابلة للتحقق من قبل الآخرين<br>- موضوعية وقابلة للقياس<br>- أساس المعرفة العلمية"
+                }
+            },
+            {
+                front: "Replicability",
+                back: {
+                    term: "Replicability",
+                    translation: "قابلية التكرار",
+                    english: "- Ability to reproduce results<br>- Confirms reliability of findings<br>- Essential for scientific validation<br>- Allows verification by other researchers<br>- Strengthens evidence base",
+                    arabic: "- القدرة على إعادة إنتاج النتائج<br>- يؤكد موثوقية النتائج<br>- ضروري للتحقق العلمي<br>- يسمح بالتحقق من قبل باحثين آخرين<br>- يقوي قاعدة الأدلة"
+                }
+            },
+            {
+                front: "Deductive Approach",
+                back: {
+                    term: "Deductive Approach",
+                    translation: "النهج الاستنتاجي",
+                    english: "- Moves from general to specific<br>- Tests existing theories<br>- Uses quantitative methods<br>- Aims to confirm hypotheses<br>- Common in quantitative research",
+                    arabic: "- ينتقل من العام إلى الخاص<br>- يختبر النظريات الموجودة<br>- يستخدم طرقًا كمية<br>- يهدف إلى تأكيد الفرضيات<br>- شائع في البحث الكمي"
+                }
+            },
+            {
+                front: "Inductive Approach",
+                back: {
+                    term: "Inductive Approach",
+                    translation: "النهج الاستقرائي",
+                    english: "- Moves from specific to general<br>- Develops new theories<br>- Uses qualitative methods<br>- Explores patterns and themes<br>- Common in qualitative research",
+                    arabic: "- ينتقل من الخاص إلى العام<br>- يطور نظريات جديدة<br>- يستخدم طرقًا نوعية<br>- يستكشف الأنماط والمواضيع<br>- شائع في البحث النوعي"
+                }
+            },
+            {
+                front: "Evidence-Based Practice",
+                back: {
+                    term: "Evidence-Based Practice",
+                    translation: "الممارسة القائمة على الأدلة",
+                    english: "- Integration of best research evidence<br>- Combined with clinical expertise<br>- Considers patient values and preferences<br>- Improves quality of care<br>- Requires critical appraisal skills",
+                    arabic: "- تكامل أفضل أدلة البحث<br>- مجتمعة مع الخبرة السريرية<br>- تأخذ في الاعتبار قيم المريض وتفضيلاته<br>- تحسن جودة الرعاية<br>- تتطلب مهارات التقييم النقدي"
+                }
+            },
+            {
+                front: "Systematic Review",
+                back: {
+                    term: "Systematic Review",
+                    translation: "المراجعة المنهجية",
+                    english: "- Comprehensive summary of research<br>- Uses explicit systematic methods<br>- Minimizes bias<br>- Synthesizes results of multiple studies<br>- Provides highest level of evidence",
+                    arabic: "- ملخص شامل للبحث<br>- يستخدم طرقًا منهجية صريحة<br>- يقلل من التحيز<br>- يركّب نتائج دراسات متعددة<br>- يوفر أعلى مستوى من الأدلة"
+                }
+            },
+            {
+                front: "Research Methodology",
+                back: {
+                    term: "Research Methodology",
+                    translation: "منهجية البحث",
+                    english: "- The strategy of inquiry<br>- Includes theoretical framework<br>- Outlines data collection methods<br>- Specifies analysis approach<br>- Ensures rigor and validity",
+                    arabic: "- استراتيجية الاستقصاء<br>- تشمل الإطار النظري<br>- تحدد طرق جمع البيانات<br>- تحدد نهج التحليل<br>- تضمن الدقة والصحة"
+                }
+            },
+            {
+                front: "Research Ethics",
+                back: {
+                    term: "Research Ethics",
+                    translation: "أخلاقيات البحث",
+                    english: "- Principles guiding research conduct<br>- Protects participants' rights<br>- Ensures informed consent<br>- Maintains confidentiality<br>- Requires institutional review",
+                    arabic: "- مبادئ توجه سلوك البحث<br>- تحمي حقوق المشاركين<br>- تضمن الموافقة المستنيرة<br>- تحافظ على السرية<br>- تتطلب مراجعة مؤسسية"
+                }
+            },
+            {
+                front: "Data Collection",
+                back: {
+                    term: "Data Collection",
+                    translation: "جمع البيانات",
+                    english: "- Process of gathering information<br>- Uses various methods and tools<br>- Must be systematic and consistent<br>- Quality affects research validity<br>- Requires proper documentation",
+                    arabic: "- عملية جمع المعلومات<br>- تستخدم طرقًا وأدوات متنوعة<br>- يجب أن تكون منهجية ومتسقة<br>- الجودة يؤثر على صحة البحث<br>- يتطلب توثيقًا مناسبًا"
+                }
+            },
+            {
+                front: "Research Utilization",
+                back: {
+                    term: "Research Utilization",
+                    translation: "استخدام البحث",
+                    english: "- Process of using research findings<br>- Translates knowledge into practice<br>- Improves patient outcomes<br>- Requires organizational support<br>- Essential for evidence-based practice",
+                    arabic: "- عملية استخدام نتائج البحث<br>- تترجم المعرفة إلى ممارسة<br>- تحسن نتائج المرضى<br>- تتطلب دعمًا تنظيميًا<br>- ضرورية للممارسة القائمة على الأدلة"
+                }
+            },
+            {
+                front: "Research Dissemination",
+                back: {
+                    term: "Research Dissemination",
+                    translation: "نشر البحث",
+                    english: "- Distribution of research findings<br>- Uses various communication channels<br>- Targets different audiences<br>- Essential for knowledge translation<br>- Completes the research cycle",
+                    arabic: "- توزيع نتائج البحث<br>- يستخدم قنوات اتصال متنوعة<br>- يستهدف جماهير مختلفة<br>- ضروري لترجمة المعرفة<br>- يكمل دورة البحث"
+                }
+            }
+        ];
+
+        let currentCardIndex = 0;
+
+        function updateFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            document.getElementById('card-front-text').textContent = card.front;
+            document.getElementById('current-card').textContent = currentCardIndex + 1;
+            document.getElementById('total-cards').textContent = flashcardsData.length;
+            
+            const backDiv = document.querySelector('.flashcard-back');
+            backDiv.innerHTML = `
+                <h2>${card.back.term}</h2>
+                <h3>(${card.back.translation})</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">${card.back.english}</div>
+                    <div class="arabic-side">${card.back.arabic}</div>
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcardsData.length - 1) {
+                currentCardIndex++;
+                document.getElementById('flashcard').classList.remove('flipped');
+                updateFlashcard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                document.getElementById('flashcard').classList.remove('flipped');
+                updateFlashcard();
+            }
+        }
+
+        function speakFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(card.back.term);
+                u.lang = 'en-US';
+                u.rate = 0.75;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                u.rate = 0.85;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.querySelectorAll('.option');
+            const explanation = element.parentElement.nextElementSibling;
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt !== element && !opt.classList.contains('wrong')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            explanation.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
